@@ -163,7 +163,7 @@ class JobScheduler:
         return self.db.FindOne(Job, id=jobID)
 
     def Find(self, *a, **k):
-        return self.db.Find(Job, *a, **k)
+        return self.db.FindOne(Job, *a, **k)
 
     def RefreshWorker(self):
         self.worker.Refresh()
