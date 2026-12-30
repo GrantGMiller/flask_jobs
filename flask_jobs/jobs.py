@@ -1,6 +1,9 @@
 import datetime
-import flask_dictabase
 import pickle
+import random
+import time
+
+import flask_dictabase
 
 
 class Job(flask_dictabase.BaseTable):
@@ -20,16 +23,19 @@ class Job(flask_dictabase.BaseTable):
         self['status'] = k.get('status', 'pending')
 
     def DoJob(self, worker):
-        # print('DoJob(self=', self)
+        # wait a random amount of time (0-1 second) in case two threads are trying to do jobs at the same time
+        # hey, this job-scheduler-thing isnt supposed to be fast
 
+        time.sleep(random.random())
         if self['status'] != 'pending':
             raise RuntimeError('This job has already been done.')
-
         try:
+            self['status'] = 'starting'
+
             func = pickle.loads(self['func'])
             args = pickle.loads(self['args'])
             kwargs = pickle.loads(self['kwargs'])
-            self['status'] = 'starting'
+
             ret = func(*args, **kwargs)
             self['status'] = 'complete'
             self['error'] = ''

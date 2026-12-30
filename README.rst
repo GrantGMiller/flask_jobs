@@ -105,3 +105,6 @@ Notes
 On Linux, a cron job is automatically created that runs once per minute.
 This could lead to your ScheduleJob() and RepeatJob() being delayed by up to 1 minute.
 AddJob() will always be executed ASAP.
+
+Refresh requests received while the worker is running are coalesced into one follow-up
+run. The worker stops scheduling jobs when the Python process exits.
