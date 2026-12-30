@@ -8,12 +8,14 @@ On Windows, ScheduleJob and RepeatJob will be executed at the exact time (within
 '''
 import datetime
 import pickle
+import sys
+
+import flask_dictabase
+
+from . import cron
+from .flask_jobs_blueprint import bp
 from .jobs import Job
 from .worker import Worker
-import flask_dictabase
-from .flask_jobs_blueprint import bp
-from . import cron
-import sys
 
 
 class JobScheduler:
@@ -118,7 +120,8 @@ class JobScheduler:
             self.worker.Refresh()
         return newJob
 
-    def RepeatJob(self, startDT=None, func=None, args=(), kwargs={}, name=None, successCallback=None, errorCallback=None, **k):
+    def RepeatJob(self, startDT=None, func=None, args=(), kwargs={}, name=None, successCallback=None,
+                  errorCallback=None, **k):
         '''
         :param startDT: the first datetime that this job is executed. All future jobs will be calculated from this value.
         :param func: callable
@@ -158,6 +161,9 @@ class JobScheduler:
 
     def GetJob(self, jobID):
         return self.db.FindOne(Job, id=jobID)
+
+    def Find(self, *a, **k):
+        return self.db.Find(Job, *a, **k)
 
     def RefreshWorker(self):
         self.worker.Refresh()
