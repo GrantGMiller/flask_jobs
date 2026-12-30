@@ -2,7 +2,7 @@ from flask import (
     Blueprint,
 )
 
-from flask_jobs import Job
+from .jobs import Job
 
 bp = Blueprint('jobs', __name__)
 
